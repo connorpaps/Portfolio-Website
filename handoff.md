@@ -24,6 +24,21 @@ The repository now includes the cross-session AI memory protocol from `MEMORY_SE
 - Re-ran `npm run build`, desktop/mobile route smoke tests, reduced-motion checks, watcher syntax validation, and clean-clone bootstrap validation; all passed with zero browser errors or overflow.
 - Updated this handoff with the final session state and remaining content/deployment next steps.
 
+### 3. Reference audit and fidelity pass (2026-08-04)
+- Created local revert tag `pre-copycat-audit-20260804-001138`; no GitHub push was performed.
+- Captured the live reference homepage and case-study behavior at desktop/mobile sizes with screenshots, hover/scroll sweeps, and recorded videos under ignored/reference-study audit artifacts.
+- Verified the reference homepage topology: three media-led studies (`/search-labs`, `/stadia`, `/ai-mode`), social utility links, a 994px desktop rhythm, and a gradient-tinted long-form case-study system.
+- Added an observed-reference fidelity layer in `src/reference.css`, reference project data/media links, three canonical reference-style routes, real reference media loading, responsive case-study galleries, and mobile/reduced-motion rules. Existing six synthetic `/case-study/*` routes remain available.
+- Reference content/media remains clearly attributable to the supplied public reference and should be replaced or approved before launch; unavailable Search Labs CDN assets are intentionally replaced with a verified PNG fallback so no broken media is shipped. No credentials or deployment changes were made.
+
+### 4. Case-study animation pass (2026-08-04)
+- Added staged canonical case-study entrance motion: Home control, study kicker, title, lede, metadata, then hero media.
+- Added one-shot viewport reveals and child staggers for narrative sections, principles, galleries, and closing actions across `/search-labs`, `/stadia`, `/ai-mode`, and preserved legacy `/case-study/*` reveal behavior.
+- Lowered the shared IntersectionObserver trigger to 1% so tall mobile sections reveal reliably; preserved no-JS visibility and reduced-motion instant content.
+- Removed blur/filter animation from large hero media for mobile performance; title motion retains restrained blur.
+- Validation passed: build, diff check, normal/reduced-motion startup QA, desktop/mobile scroll QA, zero console errors, zero overflow, and zero broken images.
+
+
 ## Current repository state
 
 - `src/main.jsx` — routes, portfolio data, shared components, pages, interactions.

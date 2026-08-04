@@ -3,7 +3,7 @@
 ## Project
 - React/Vite recruiter-facing portfolio website inspired by the supplied Joshua Lucas reference while retaining original identity and synthetic demo content.
 - Six case-study routes: `orbit-console`, `signal-notes`, `field-guide`, `atlas-workspace`, `common-ground`, and `north-star`.
-- Shared page implementation currently lives in `src/main.jsx`; the visual system, responsive layout, and motion live in `src/styles.css`.
+- Shared page implementation currently lives in `src/main.jsx`; the incumbent visual system, responsive layout, and motion live in `src/styles.css`, while the verified reference-fidelity layer lives in `src/reference.css`.
 - Product and visual decisions are documented in `PRODUCT.md` and `DESIGN.md`.
 
 ## Session protocol (AI memory system)
@@ -35,8 +35,8 @@ Automatic records:
 - Unit tests: not configured yet; Playwright scripts are the current browser validation layer.
 
 ## Architecture and behavior
-- `src/main.jsx` contains project data, routing by `window.location.pathname`, shared Header/Footer/ProjectMedia components, homepage, Contact page, case-study sections, IntersectionObserver scroll reveals, pointer interactions, and reduced-motion-compatible structure.
-- `src/styles.css` contains design tokens, typography, responsive breakpoints, rounded card/media topology, hero/marquee motion, case-study reveals, hover behavior, and reduced-motion overrides.
+- `src/main.jsx` contains project data, routing by `window.location.pathname`, shared Header/Footer/ProjectMedia components, the original six-route homepage/case-study system, the reference-style homepage and `/search-labs`, `/stadia`, `/ai-mode` routes, IntersectionObserver scroll reveals, pointer interactions, and reduced-motion-compatible structure.
+- `src/styles.css` contains the original design tokens, typography, responsive breakpoints, rounded card/media topology, hero/marquee motion, case-study reveals, hover behavior, and reduced-motion overrides. `src/reference.css` contains the separate measured reference-site fidelity layer and remote media treatment.
 - `index.html` contains metadata, Google Fonts loading, favicon, and the root mount point.
 - `vite.config.js` provides the static Vite build configuration targeting ES2020.
 - `scripts/*.mjs` contains dependency-light Playwright/reference-study tooling; generated screenshots/videos are intentionally ignored by Git.
@@ -47,6 +47,6 @@ Automatic records:
 - Current identity, email, LinkedIn, resume destination, project content, roles, outcomes, and visuals are placeholders. Do not represent them as verified evidence.
 - There is no router dependency; routes are selected from `window.location.pathname` and require static-host fallback behavior.
 - The site is intentionally lightweight and static-deployment friendly.
-- Do not commit `node_modules/`, `dist/`, generated docs evidence, `.env` files, or machine-local memory files.
+- Do not commit `node_modules/`, `dist/`, generated docs evidence, `.env` files, or machine-local memory files. The reference audit folders are generated evidence and should remain ignored/untracked.
 - Preserve reduced-motion behavior and content visibility when JavaScript or IntersectionObserver is unavailable.
 - Use a single coral accent and retain the established Newsreader/Karla typography pairing unless a design task explicitly changes the system.
