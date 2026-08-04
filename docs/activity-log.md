@@ -490,3 +490,8 @@ Raw per-save events (if the watcher is running) go to `docs/activity-watch.log` 
 **Document memory setup validation**
 
   - handoff.md
+
+## 2026-08-03 20:10 — `ab79675`
+**Align memory watcher fallback**
+
+  - scripts/memory-watcher.mjs
