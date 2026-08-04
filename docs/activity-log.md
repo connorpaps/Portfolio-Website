@@ -495,3 +495,10 @@ Raw per-save events (if the watcher is running) go to `docs/activity-watch.log` 
 **Align memory watcher fallback**
 
   - scripts/memory-watcher.mjs
+
+## 2026-08-03 20:14 — `427721c`
+**Finalize session memory handoff**
+
+  - AGENTS.md
+  - handoff.md
+  - knowledge.md
