@@ -1,0 +1,26 @@
+# Dependencies and build output
+node_modules/
+dist/
+.vite/
+
+# Local logs
+vite.log
+*.log
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# Generated browser-study evidence (scripts and compact source reports remain tracked)
+docs/demo-frames/
+docs/fidelity-check/
+docs/final-comparison/
+docs/initial-load-study/
+docs/case-study-motion-check/
+docs/reference-case-study-study/
+docs/reference-study/
+
+# Auto-memory local watcher and machine marker
+docs/activity-watch.log
+docs/.last-machine

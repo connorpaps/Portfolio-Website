@@ -1,0 +1,12 @@
+---
+description: Conventions for the React/Vite portfolio source and validation scripts
+globs: src/**, scripts/**, index.html
+alwaysApply: false
+---
+- Use npm commands from `knowledge.md`; run `npm run build` after behavior or route changes.
+- Keep route behavior compatible with static hosting and preserve all existing case-study slugs.
+- Keep `src/main.jsx` focused on page composition and behavior; keep shared visual rules in `src/styles.css`.
+- Preserve the coral/white/black visual system, Newsreader/Karla pairing, responsive gutters, rounded topology, and reduced-motion fallback unless a design task explicitly changes them.
+- Keep synthetic portfolio data and imagery clearly labeled until verified content is supplied.
+- Do not hand-edit `dist/` or commit generated browser-study evidence.
+- Update `knowledge.md` and `handoff.md` after substantial architectural or behavior changes.
