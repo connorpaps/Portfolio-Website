@@ -1,6 +1,6 @@
 # Portfolio Website — Session Handoff
 
-**Last updated:** 2026-08-03
+**Last updated:** 2026-08-03 (session wrapped)
 **Project:** React/Vite recruiter-facing portfolio with six case studies, Contact route, and reference-inspired motion.
 
 ## Read this first
@@ -18,6 +18,11 @@ The repository now includes the cross-session AI memory protocol from `MEMORY_SE
 - Added Git hook, setup script, machine-sync script, optional watcher, activity log, `.gitignore`, `.gitattributes`, and Cursor path-scoped rules.
 - Initialized local `main` against the existing GitHub `origin/main` history without replacing the remote README.
 - Validation passed, the hook-proving commits were created, and the implementation was pushed to `origin/main`.
+
+### 2. Wrap up and verify the complete memory setup
+- Re-ran the full `MEMORY_SETUP.md` checklist: 22/23 automated assertions passed before normalizing the Machine sync check wording in `AGENTS.md`; the underlying machine-sync script and all operational checks passed.
+- Re-ran `npm run build`, desktop/mobile route smoke tests, reduced-motion checks, watcher syntax validation, and clean-clone bootstrap validation; all passed with zero browser errors or overflow.
+- Updated this handoff with the final session state and remaining content/deployment next steps.
 
 ## Current repository state
 

@@ -16,7 +16,7 @@ This repo uses git-tracked files as its cross-session AI memory. The goal is to 
 2. Read `knowledge.md` — commands, architecture, constraints, and gotchas.
 3. Check `git status --short`, `git log --oneline -10`, and the tail of `docs/activity-log.md` for recent context.
 4. Verify the memory system is active with `git config core.hooksPath`. If it is not `.githooks`, run `bash scripts/setup-memory-hooks.sh` before doing anything else.
-5. Run `bash scripts/machine-sync.sh` to detect machine changes and safely synchronize when the worktree is clean.
+5. Run the **Machine sync check** with `bash scripts/machine-sync.sh` to detect machine changes and safely synchronize when the worktree is clean.
 6. After completing a substantial change, append a brief “Work completed” note to `handoff.md` immediately.
 
 ### At session end

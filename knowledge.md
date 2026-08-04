@@ -16,6 +16,7 @@ This repo uses git-tracked files as its cross-session AI memory. **Freebuff read
 - **During work:** Record non-obvious decisions, commands, and gotchas here. After each substantial change, append a brief “Work completed” note to `handoff.md` immediately.
 - **Session end:** Append a date-stamped “Work completed” section to `handoff.md` and update this file. Keep both under roughly 200 lines.
 - **Wrap-up signals:** If the user says “wrap up”, “done for today”, “that’s all”, or asks for a handoff, update both files without waiting for another instruction.
+- **Latest wrap-up:** On 2026-08-03, the complete MEMORY_SETUP checklist, project build, desktop/mobile route smoke, reduced-motion checks, watcher syntax, clean-clone bootstrap, and GitHub synchronization were verified. The final repository is clean and tracks `origin/main`.
 
 Automatic records:
 - `.githooks/post-commit` appends commit facts to `docs/activity-log.md`.
