@@ -480,3 +480,8 @@ Raw per-save events (if the watcher is running) go to `docs/activity-watch.log` 
   - src/styles.css
   - vercel.json
   - vite.config.js
+
+## 2026-08-03 20:09 — `eedc443`
+**Harden memory watcher shutdown**
+
+  - scripts/memory-watcher.mjs
