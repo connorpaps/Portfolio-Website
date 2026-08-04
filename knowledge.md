@@ -16,7 +16,7 @@ This repo uses git-tracked files as its cross-session AI memory. **Freebuff read
 - **During work:** Record non-obvious decisions, commands, and gotchas here. After each substantial change, append a brief “Work completed” note to `handoff.md` immediately.
 - **Session end:** Append a date-stamped “Work completed” section to `handoff.md` and update this file. Keep both under roughly 200 lines.
 - **Wrap-up signals:** If the user says “wrap up”, “done for today”, “that’s all”, or asks for a handoff, update both files without waiting for another instruction.
-- **Latest wrap-up:** On 2026-08-04, the case-study motion pass was committed and pushed as `d00e6ded0ba3aeed8bad4555b2ca69e25b0e4528`. The `main` branch tracks `origin/main`; source changes are complete, while the expected local post-commit activity-log update remains to be included in the next commit.
+- **Latest wrap-up:** On 2026-08-04, recruiter hardening, performance, and security changes were committed and pushed as `bfe89f2` (`Harden portfolio recruiter experience`). The revert point is `pre-recruiter-hardening-20260804-001`, pointing to the pre-edit motion-pass commit. The app passes build, audit, responsive/reduced-motion/browser QA; placeholder content and remote media remain pre-launch caveats.
 
 Automatic records:
 - `.githooks/post-commit` appends commit facts to `docs/activity-log.md`.
@@ -50,3 +50,5 @@ Automatic records:
 - Do not commit `node_modules/`, `dist/`, generated docs evidence, `.env` files, or machine-local memory files. The reference audit folders are generated evidence and should remain ignored/untracked.
 - Preserve reduced-motion behavior and content visibility when JavaScript or IntersectionObserver is unavailable.
 - Use a single coral accent and retain the established Newsreader/Karla typography pairing unless a design task explicitly changes the system.
+- Latest UI hardening adds card metadata/summary copy, semantic homepage H1, actionable placeholder contact/footer links, async/lazy media hints, image aspect-ratio reservation, and Vercel security headers/CSP without changing the motion system.
+- Contact values remain placeholders (`hello@example.com`, `linkedin.com/in/your-name`); verify them before launch. Remote Framer GIF/video media remains the main performance optimization opportunity.

@@ -1,6 +1,6 @@
 # Portfolio Website — Session Handoff
 
-**Last updated:** 2026-08-04 (session wrapped)
+**Last updated:** 2026-08-04 (session wrapped after recruiter hardening)
 **Project:** React/Vite recruiter-facing portfolio with six case studies, Contact route, and reference-inspired motion.
 
 ## Read this first
@@ -43,6 +43,16 @@ The repository now includes the cross-session AI memory protocol from `MEMORY_SE
 - Confirmed `main` tracks `origin/main`; no source changes remain uncommitted.
 - The local `docs/activity-log.md` modification is the expected post-commit hook record and is intentionally retained for the next commit.
 
+### 6. Recruiter hardening, performance, and security pass (2026-08-04)
+- Created local revert tag `pre-recruiter-hardening-20260804-001` at `d00e6ded0ba3aeed8bad4555b2ca69e25b0e4528` before editing.
+- Added compact role/date metadata and summary copy to all six homepage cards while preserving the existing card dimensions, hover treatment, and motion.
+- Converted Contact email/LinkedIn blocks and the footer email into actionable anchors; added a semantic homepage H1 without changing the established visual styling.
+- Added async/lazy media loading hints, referrer protection, image aspect-ratio reservation, and conservative Vercel security headers including CSP, `nosniff`, frame protection, referrer policy, and permissions policy.
+- Validation passed: production build, zero production dependency vulnerabilities, diff check, desktop/mobile route smoke, normal/reduced-motion QA, case-study scroll QA, zero console/page errors, zero failed requests, and zero horizontal overflow.
+- Committed and pushed as `bfe89f2` (`Harden portfolio recruiter experience`) to `origin/main`.
+- The placeholder contact destinations and remote Framer media remain the principal launch-readiness caveats; replace them with verified content and optimized/self-hosted assets before production launch.
+
+
 
 ## Current repository state
 
@@ -62,10 +72,13 @@ The repository now includes the cross-session AI memory protocol from `MEMORY_SE
 - `git check-ignore docs/activity-watch.log docs/.last-machine` — passes
 - `node --check scripts/memory-watcher.mjs` — passes
 - `npm run build` — passes
+- `npm audit --omit=dev --audit-level=high` — 0 vulnerabilities
 - Playwright desktop/mobile route smoke — passes for `/`, `/contact`, and all six case-study routes
 - Reduced-motion startup checks — passes with visible content and no overflow/errors
+- Recruiter-hardening smoke — homepage H1, six card metadata/summary lines, actionable contact/footer links
+- Security header JSON validation — passes for `vercel.json`
 - Clean-clone bootstrap — passes through hook setup, machine sync, dependency install, and build
-- GitHub push — `main` pushed successfully to `origin/main`
+- GitHub push — `main` pushed successfully to `origin/main` as `bfe89f2`
 
 ## Prioritized next steps
 
