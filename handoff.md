@@ -17,7 +17,7 @@ The repository now includes the cross-session AI memory protocol from `MEMORY_SE
 - Added project-specific `AGENTS.md`, `knowledge.md`, and this handoff file.
 - Added Git hook, setup script, machine-sync script, optional watcher, activity log, `.gitignore`, `.gitattributes`, and Cursor path-scoped rules.
 - Initialized local `main` against the existing GitHub `origin/main` history without replacing the remote README.
-- Validation and commit status are recorded after the setup verification completes.
+- Validation passed, the hook-proving commits were created, and the implementation was pushed to `origin/main`.
 
 ## Current repository state
 
@@ -31,10 +31,16 @@ The repository now includes the cross-session AI memory protocol from `MEMORY_SE
 
 ## Validation completed this session
 
-- Git hook path and activity-log verification — pending final setup run
-- `bash scripts/machine-sync.sh` — pending final setup run
-- `npm run build` — previously passes; rerun after setup if needed
-- Browser route/motion QA — previously passes; rerun after setup if needed
+- `git config core.hooksPath` — `.githooks`
+- `bash scripts/setup-memory-hooks.sh` — passes
+- `bash scripts/machine-sync.sh` — passes and reports up to date with `origin/main`
+- `git check-ignore docs/activity-watch.log docs/.last-machine` — passes
+- `node --check scripts/memory-watcher.mjs` — passes
+- `npm run build` — passes
+- Playwright desktop/mobile route smoke — passes for `/`, `/contact`, and all six case-study routes
+- Reduced-motion startup checks — passes with visible content and no overflow/errors
+- Clean-clone bootstrap — passes through hook setup, machine sync, dependency install, and build
+- GitHub push — `main` pushed successfully to `origin/main`
 
 ## Prioritized next steps
 
