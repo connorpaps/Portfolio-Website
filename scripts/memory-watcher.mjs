@@ -44,9 +44,9 @@ try {
 } catch (error) {
   console.error(`[memory-watcher] recursive watch failed: ${error.message}`)
   console.error('Fallback: watch source directories individually when available.')
-  watcher = ['src', 'scripts'].filter((dir) => {
-    try { return Boolean(watch(join(ROOT, dir), { recursive: true }, handleChange)) }
-    catch { return false }
+  watcher = ['src', 'scripts'].flatMap((dir) => {
+    try { return [watch(join(ROOT, dir), { recursive: true }, handleChange)] }
+    catch { return [] }
   })
 }
 
