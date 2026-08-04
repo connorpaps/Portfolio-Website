@@ -4,7 +4,7 @@
  *   node scripts/memory-watcher.mjs
  */
 import { watch } from 'node:fs'
-import { appendFileSync, mkdirSync } from 'node:fs'
+import { appendFileSync, existsSync, mkdirSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { dirname, join, relative, resolve } from 'node:path'
 
@@ -44,7 +44,8 @@ try {
 } catch (error) {
   console.error(`[memory-watcher] recursive watch failed: ${error.message}`)
   console.error('Fallback: watch source directories individually when available.')
-  watcher = ['src', 'scripts'].flatMap((dir) => {
+  watcher = ['src', 'tests', 'shared', 'public'].flatMap((dir) => {
+    if (!existsSync(join(ROOT, dir))) return []
     try { return [watch(join(ROOT, dir), { recursive: true }, handleChange)] }
     catch { return [] }
   })
