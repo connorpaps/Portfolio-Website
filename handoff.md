@@ -1,6 +1,6 @@
 # Portfolio Website — Session Handoff
 
-**Last updated:** 2026-08-03 (session wrapped)
+**Last updated:** 2026-08-04 (session wrapped)
 **Project:** React/Vite recruiter-facing portfolio with six case studies, Contact route, and reference-inspired motion.
 
 ## Read this first
@@ -37,6 +37,11 @@ The repository now includes the cross-session AI memory protocol from `MEMORY_SE
 - Lowered the shared IntersectionObserver trigger to 1% so tall mobile sections reveal reliably; preserved no-JS visibility and reduced-motion instant content.
 - Removed blur/filter animation from large hero media for mobile performance; title motion retains restrained blur.
 - Validation passed: build, diff check, normal/reduced-motion startup QA, desktop/mobile scroll QA, zero console errors, zero overflow, and zero broken images.
+
+### 5. Session wrap-up (2026-08-04)
+- Committed and pushed the case-study motion pass as `d00e6ded0ba3aeed8bad4555b2ca69e25b0e4528` (`Add reference case-study motion pass`) to `origin/main`.
+- Confirmed `main` tracks `origin/main`; no source changes remain uncommitted.
+- The local `docs/activity-log.md` modification is the expected post-commit hook record and is intentionally retained for the next commit.
 
 
 ## Current repository state

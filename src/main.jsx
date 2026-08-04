@@ -318,7 +318,7 @@ function Header({ detail = false }) {
 function ProjectMedia({ project, large = false }) {
   return (
     <div className={`project-media ${large ? 'project-media-large' : ''}`}>
-      {project.indexImage && !large ? <img className="reference-card-image" src={project.indexImage} alt={`${project.title} project preview`} /> : <div className={`media-art art-${project.art}`} aria-hidden="true">
+      {project.indexImage && !large ? <img className="reference-card-image" src={project.indexImage} alt={`${project.title} project preview`} loading="lazy" decoding="async" referrerPolicy="no-referrer" /> : <div className={`media-art art-${project.art}`} aria-hidden="true">
         <span className="art-orb art-orb-one" />
         <span className="art-orb art-orb-two" />
         <span className="art-line art-line-one" />
@@ -386,19 +386,19 @@ function Experience() {
 }
 
 function Footer() {
-  return <footer className="site-footer"><span>Alex Morgan / Product Designer</span><span className="footer-contact">hello@example.com <small>pending</small></span><span>© 2026</span><a href="#top">Back to top <Arrow /></a></footer>;
+  return <footer className="site-footer"><span>Alex Morgan / Product Designer</span><a className="footer-contact" href="mailto:hello@example.com">hello@example.com <small>pending</small></a><span>© 2026</span><a href="#top">Back to top <Arrow /></a></footer>;
 }
 
 function RemoteImage({ src, alt, className, loading = 'lazy', fallbackLabel = 'Reference media' }) {
   const [failed, setFailed] = useState(false);
   if (failed) return <div className={`${className} media-fallback`} role="img" aria-label={`${alt} unavailable`}>{fallbackLabel}</div>;
-  return <img className={className} src={src} alt={alt} loading={loading} onError={() => setFailed(true)} />;
+  return <img className={className} src={src} alt={alt} loading={loading} decoding="async" referrerPolicy="no-referrer" onError={() => setFailed(true)} />;
 }
 
 function ReferenceCard({ project }) {
   return <a className={`reference-card ${project.synthetic ? 'reference-card-synthetic' : ''}`} href={`/${project.slug}`} style={{ '--card-tilt': project.cardTilt || '1deg', '--card-tint': project.cardTint || '#ffb3a6' }}>
     <div className="reference-card-media">{project.synthetic ? <SyntheticMedia project={project} /> : <RemoteImage src={project.image} alt={`${project.title} project preview`} className="reference-card-image" fallbackLabel={project.cardTitle || project.title} />}</div>
-    <div className="reference-card-caption"><span>{project.cardTitle || project.title}</span><Arrow /></div>
+    <div className="reference-card-caption"><div className="reference-card-copy"><span>{project.cardTitle || project.title}</span><small>{project.role} · {project.date || project.period}</small><span className="reference-card-summary">{project.summary}</span></div><Arrow /></div>
   </a>;
 }
 
@@ -424,7 +424,7 @@ function ReferenceHome() {
       <Header />
       <main>
         <section className="reference-manifesto">
-          <p>Alex is a product designer with a passion for creating beautiful yet intuitive experiences at scale.</p>
+          <h1>Alex is a product designer with a passion for creating beautiful yet intuitive experiences at scale.</h1>
           <div><span>New York</span><span>Independent</span></div>
         </section>
         <Marquee />
@@ -447,7 +447,7 @@ function ReferenceStory({ label, title, children }) {
 function ReferenceMedia({ project, index, video = false }) {
   const src = video ? project.videos?.[index] : project.images?.[index];
   if (!src) return null;
-  if (video) return <video className="reference-study-video" src={src} controls muted loop playsInline preload="metadata" aria-label={`${project.title} interaction recording`} />;
+  if (video) return <video className="reference-study-video" src={src} controls muted loop playsInline preload="metadata" referrerPolicy="no-referrer" aria-label={`${project.title} interaction recording`} />;
   return <RemoteImage src={src} alt={`${project.title} process artifact ${index + 1}`} className="reference-study-image" loading={index < 2 ? 'eager' : 'lazy'} fallbackLabel={`${project.title} process artifact ${index + 1}`} />;
 }
 
@@ -467,7 +467,7 @@ function ReferenceCaseStudy({ project }) {
           <p>{project.summary}</p>
           <div className="reference-case-meta"><span>Observed reference</span><span>{project.period}</span><span>{project.date}</span><span>Reference role: {project.role}</span></div>
         </section>
-        <div className="reference-case-hero">{project.synthetic ? <SyntheticMedia project={project} large /> : <RemoteImage src={project.image} alt={`${project.title} hero preview`} className="reference-study-image" fallbackLabel={`${project.title} hero preview`} />}</div>
+        <div className="reference-case-hero">{project.synthetic ? <SyntheticMedia project={project} large /> : <RemoteImage src={project.image} alt={`${project.title} hero preview`} className="reference-study-image" loading="eager" fallbackLabel={`${project.title} hero preview`} />}</div>
         <ReferenceReveal className="reference-story"><ReferenceStory label="CONTEXT" title={project.contextTitle}><p>{project.context}</p></ReferenceStory></ReferenceReveal>
         <ReferenceReveal className="reference-story"><ReferenceStory label="PROBLEMS" title="More moving parts, more challenges."><p>The evolving nature of the work presented a unique set of UX hurdles:</p><ul>{project.problems.map((problem) => <li key={problem}>{problem}</li>)}</ul></ReferenceStory></ReferenceReveal>
         <ReferenceReveal className="reference-challenge"><span>CHALLENGE</span><h2>{project.challenge}</h2></ReferenceReveal>
@@ -594,7 +594,7 @@ function CaseSection({ label, title, body, problems }) {
 function ContactPage() {
   return <div className="reference-page contact-page" id="top"><Header detail /><main>
     <section className="contact-hero"><span>Contact</span><h1>Let’s make something useful.</h1><p>For thoughtful product work, collaborations, or a good conversation about design.</p><div className="contact-meta"><span>New York</span><span>Independent</span></div></section>
-    <section className="contact-panel"><span>Start a conversation</span><div className="contact-panel-copy"><h2>Say hello<br /><em>when you’re ready.</em></h2><p>This is a placeholder contact page. Replace the email and profile links with your verified details before launch.</p></div><div className="contact-links"><span><small>Email</small>hello@example.com <b>pending</b></span><span><small>LinkedIn</small>linkedin.com/in/your-name <b>pending</b></span></div></section>
+    <section className="contact-panel"><span>Start a conversation</span><div className="contact-panel-copy"><h2>Say hello<br /><em>when you’re ready.</em></h2><p>This is a placeholder contact page. Replace the email and profile links with your verified details before launch.</p></div><div className="contact-links"><a href="mailto:hello@example.com"><small>Email</small><span>hello@example.com</span><b>pending</b></a><a href="https://www.linkedin.com/in/your-name/"><small>LinkedIn</small><span>linkedin.com/in/your-name</span><b>pending</b></a></div></section>
   </main><Footer /></div>;
 }
 

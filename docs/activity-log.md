@@ -502,3 +502,12 @@ Raw per-save events (if the watcher is running) go to `docs/activity-watch.log` 
   - AGENTS.md
   - handoff.md
   - knowledge.md
+
+## 2026-08-04 01:39 — `d00e6de`
+**Add reference case-study motion pass**
+
+  - .gitignore
+  - handoff.md
+  - knowledge.md
+  - src/main.jsx
+  - src/reference.css
