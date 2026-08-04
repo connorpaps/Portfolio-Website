@@ -485,3 +485,8 @@ Raw per-save events (if the watcher is running) go to `docs/activity-watch.log` 
 **Harden memory watcher shutdown**
 
   - scripts/memory-watcher.mjs
+
+## 2026-08-03 20:09 — `41fc806`
+**Document memory setup validation**
+
+  - handoff.md
